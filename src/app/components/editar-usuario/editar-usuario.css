@@ -1,0 +1,94 @@
+.dialog-encabezado {
+    background: linear-gradient(135deg, #092F3B, #20596A);
+    padding: 24px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dialog-encabezado mat-icon {
+    color: #D6A344;
+    width: 42px;
+    height: 42px;
+    font-size: 42px;
+}
+
+.dialog-encabezado h2 {
+    color: white;
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+.dialog-encabezado p {
+    margin: 0;
+    color: #DCE8EC;
+    font-size: 13px;
+}
+
+mat-dialog-content {
+    padding: 24px !important;
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    background: #E6EFF2;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    color: #092F3B;
+}
+
+.usuario-info span {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #F9EFD9;
+    color: #92701C;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.btn-guardar {
+    background: #0D3D4C !important;
+    color: white !important;
+}
+
+.btn-guardar:disabled {
+    opacity: 0.55;
+}
+
+mat-dialog-actions {
+    padding: 16px 24px;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

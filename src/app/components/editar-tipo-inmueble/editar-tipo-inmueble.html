@@ -1,0 +1,92 @@
+<div class="dialogo-encabezado">
+
+    <div>
+
+        <h2>Editar tipo de inmueble</h2>
+
+        <p>Actualiza los datos de la categoría.</p>
+
+    </div>
+
+    <mat-icon>apartment</mat-icon>
+
+</div>
+
+@if (guardando()) {
+
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+
+}
+
+<form [formGroup]="form"
+      (ngSubmit)="guardar()">
+
+    <mat-dialog-content>
+
+        <div class="datos-registro">
+
+            <span>
+                ID: {{ data.idTipoInmueble }}
+            </span>
+
+            <span class="estado"
+                  [class.activo]="data.estado === 'ACTIVO'">
+
+                {{ data.estado }}
+
+            </span>
+
+        </div>
+
+        <mat-form-field appearance="outline">
+
+            <mat-label>Nombre</mat-label>
+
+            <input matInput
+                   formControlName="nombre">
+
+            <mat-error>Ingrese un nombre válido</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+            <mat-label>Descripción</mat-label>
+
+            <textarea matInput
+                      formControlName="descripcion"
+                      rows="4">
+            </textarea>
+
+        </mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="guardando()"
+                (click)="cancelar()">
+
+            Cancelar
+
+        </button>
+
+        <button mat-flat-button
+                type="submit"
+                class="btn-guardar"
+                [disabled]="guardando() || form.invalid">
+
+            <mat-icon>save</mat-icon>
+
+            {{ guardando()
+                ? 'Guardando...'
+                : 'Guardar cambios' }}
+
+        </button>
+
+    </mat-dialog-actions>
+
+</form>

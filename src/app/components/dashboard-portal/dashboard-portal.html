@@ -1,0 +1,167 @@
+<app-menu></app-menu>
+
+<div class="dashboard-contenedor">
+
+    <mat-progress-bar
+        *ngIf="cargando"
+        mode="indeterminate">
+    </mat-progress-bar>
+
+    <ng-container *ngIf="resumen as r">
+
+        <!-- Bienvenida -->
+
+        <div class="bienvenida">
+
+            <div>
+
+                <span class="etiqueta-portal">
+                    PORTAL {{ r.rol }}
+                </span>
+
+                <h1>Bienvenido, {{ r.nombres }}</h1>
+
+                <p>
+                    {{ esPropietario
+                        ? 'Supervisa tus propiedades, contratos e ingresos.'
+                        : 'Consulta tus contratos, cuotas y pagos de alquiler.'
+                    }}
+                </p>
+
+            </div>
+
+            <mat-icon class="icono-bienvenida">
+                {{ esPropietario ? 'apartment' : 'home' }}
+            </mat-icon>
+
+        </div>
+
+        <!-- Indicadores -->
+
+        <div class="indicadores-grid">
+
+            <div class="indicador"
+                 *ngFor="let item of indicadores">
+
+                <div class="indicador-icono">
+                    <mat-icon>{{ item.icono }}</mat-icon>
+                </div>
+
+                <div class="indicador-info">
+
+                    <span>{{ item.titulo }}</span>
+
+                    <h2 *ngIf="item.moneda">
+                        S/ {{ item.valor | number:'1.2-2' }}
+                    </h2>
+
+                    <h2 *ngIf="!item.moneda">
+                        {{ item.valor }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Gráficos -->
+
+        <div class="graficos-grid">
+
+            <div class="tarjeta">
+
+                <div class="tarjeta-titulo">
+
+                    <mat-icon>donut_large</mat-icon>
+
+                    <h2>
+                        {{ esPropietario
+                            ? 'Estado de inmuebles'
+                            : 'Estado de cuotas'
+                        }}
+                    </h2>
+
+                </div>
+
+                <div class="grafico">
+
+                    <canvas baseChart
+                        [data]="doughnutData"
+                        [options]="doughnutOptions"
+                        [type]="'doughnut'">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+            <div class="tarjeta">
+
+                <div class="tarjeta-titulo">
+
+                    <mat-icon>bar_chart</mat-icon>
+
+                    <h2>
+                        {{ esPropietario
+                            ? 'Resumen económico'
+                            : 'Resumen de pagos'
+                        }}
+                    </h2>
+
+                </div>
+
+                <div class="grafico">
+
+                    <canvas baseChart
+                        [data]="barData"
+                        [options]="barOptions"
+                        [type]="'bar'">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Accesos directos -->
+
+        <div class="tarjeta">
+
+            <div class="tarjeta-titulo">
+
+                <mat-icon>apps</mat-icon>
+
+                <h2>Accesos rápidos</h2>
+
+            </div>
+
+            <div class="accesos-grid">
+
+                <a *ngFor="let item of accesos"
+                   [routerLink]="item.ruta"
+                   class="acceso">
+
+                    <div class="acceso-icono">
+                        <mat-icon>{{ item.icono }}</mat-icon>
+                    </div>
+
+                    <div class="acceso-info">
+                        <strong>{{ item.titulo }}</strong>
+                        <span>{{ item.descripcion }}</span>
+                    </div>
+
+                    <mat-icon class="flecha">
+                        chevron_right
+                    </mat-icon>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </ng-container>
+
+</div>

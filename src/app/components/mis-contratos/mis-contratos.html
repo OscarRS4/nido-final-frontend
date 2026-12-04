@@ -1,0 +1,21 @@
+<app-menu></app-menu>
+
+<div class="portal-contenedor">
+
+    <div class="encabezado">
+        <div>
+            <h1>Mis contratos</h1>
+            <p>Consulta tu información personal en Nido.</p>
+        </div>
+
+        <mat-icon>description</mat-icon>
+    </div>
+
+    <app-tabla-portal
+        titulo="Mis contratos"
+        [columnas]="columnas"
+        [datos]="datos"
+        [cargando]="cargando">
+    </app-tabla-portal>
+
+</div>

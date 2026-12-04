@@ -1,0 +1,223 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.registro-contenedor {
+    margin-left: var(--nido-sidebar-width, 240px);
+    min-height: 100vh;
+    background: #F3F5F7;
+    padding: 30px;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: linear-gradient(
+        120deg,
+        #092F3B,
+        #20596A
+    );
+    color: #FFFFFF;
+    border-left: 5px solid #D6A344;
+    box-shadow: 0 5px 15px rgba(9, 47, 59, 0.12);
+}
+
+.encabezado > mat-icon {
+    font-size: 42px;
+    width: 42px;
+    height: 42px;
+    color: #D6A344;
+    flex-shrink: 0;
+}
+
+.encabezado h1 {
+    margin: 0 0 7px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.encabezado p {
+    margin: 0;
+    font-size: 14px;
+    color: #DCE8EC;
+}
+
+/* TARJETA DEL FORMULARIO */
+
+.formulario-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #E2E8EC;
+    box-shadow: 0 4px 18px rgba(9, 47, 59, 0.06);
+}
+
+mat-progress-bar {
+    margin-bottom: 24px;
+}
+
+/* SECCIONES */
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #092F3B;
+    margin-bottom: 8px;
+}
+
+.seccion-titulo mat-icon {
+    color: #20596A;
+}
+
+.seccion-titulo h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.seccion-descripcion {
+    color: #75838B;
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+/* DISTRIBUCIÓN DE CAMPOS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 12px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+mat-form-field mat-icon {
+    color: #20596A;
+}
+
+/* SEPARADORES */
+
+.separador {
+    height: 1px;
+    background: #E5EAEE;
+    margin: 22px 0 28px;
+}
+
+/* BOTONES */
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-limpiar {
+    height: 45px;
+    padding: 0 24px;
+    border-color: #20596A !important;
+    color: #20596A !important;
+    border-radius: 8px;
+}
+
+.btn-registrar {
+    height: 45px;
+    padding: 0 25px;
+    background-color: #0D3D4C !important;
+    color: #FFFFFF !important;
+    border-radius: 8px;
+}
+
+.btn-registrar:hover:not(:disabled) {
+    background-color: #20596A !important;
+}
+
+.btn-registrar:disabled,
+.btn-limpiar:disabled {
+    opacity: 0.55;
+}
+
+/* NOTA INFORMATIVA */
+
+.nota {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #75838B;
+    font-size: 12px;
+}
+
+.nota mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #20596A;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .registro-contenedor {
+        padding: 18px;
+    }
+
+    .formulario-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .encabezado {
+        padding: 20px;
+    }
+
+    .encabezado h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .registro-contenedor {
+        padding: 12px;
+    }
+
+    .formulario-card {
+        padding: 16px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones button {
+        width: 100%;
+    }
+
+    .encabezado > mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+    }
+}

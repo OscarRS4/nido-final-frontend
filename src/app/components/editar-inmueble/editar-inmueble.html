@@ -1,0 +1,293 @@
+<div class="dialogo-encabezado">
+
+    <div>
+        <h2>Editar inmueble</h2>
+        <p>Actualización de datos de la propiedad.</p>
+    </div>
+
+    <mat-icon>home_work</mat-icon>
+
+</div>
+
+@if (cargando() || guardando()) {
+
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+
+}
+
+<form [formGroup]="form"
+      (ngSubmit)="guardar()">
+
+    <mat-dialog-content>
+
+        <div class="datos-registro">
+
+            <span>ID: {{ data.idInmueble }}</span>
+
+            <span class="estado"
+                  [class.disponible]="data.estado === 'DISPONIBLE'"
+                  [class.alquilado]="data.estado === 'ALQUILADO'">
+
+                {{ data.estado }}
+
+            </span>
+
+        </div>
+
+        <h3 class="seccion-titulo">
+
+            <mat-icon>home</mat-icon>
+            Información general
+
+        </h3>
+
+        <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Propietario</mat-label>
+
+                <mat-select formControlName="idPropietario">
+
+                    @for (obj of lstPropietarios();
+                          track obj.idPropietario) {
+
+                        <mat-option [value]="obj.idPropietario">
+
+                            {{ obj.nombres }} {{ obj.apellidos }}
+
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Tipo de inmueble</mat-label>
+
+                <mat-select formControlName="idTipoInmueble">
+
+                    @for (obj of lstTipos();
+                          track obj.idTipoInmueble) {
+
+                        <mat-option [value]="obj.idTipoInmueble">
+
+                            {{ obj.nombre }}
+
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline"
+                            class="campo-completo">
+
+                <mat-label>Descripción</mat-label>
+
+                <textarea matInput
+                          formControlName="descripcion"
+                          maxlength="500"
+                          rows="3">
+                </textarea>
+
+            </mat-form-field>
+
+        </div>
+
+        <h3 class="seccion-titulo">
+
+            <mat-icon>location_on</mat-icon>
+            Ubicación del inmueble
+
+        </h3>
+
+        <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Departamento</mat-label>
+
+                <mat-select
+                    formControlName="departamento"
+                    (selectionChange)="cargarProvincias()">
+
+                    @for (dep of lstDepartamentos(); track dep) {
+
+                        <mat-option [value]="dep">
+                            {{ dep }}
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Provincia</mat-label>
+
+                <mat-select
+                    formControlName="provincia"
+                    (selectionChange)="cargarDistritos()">
+
+                    @for (pro of lstProvincias(); track pro) {
+
+                        <mat-option [value]="pro">
+                            {{ pro }}
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline"
+                            class="campo-completo">
+
+                <mat-label>Distrito</mat-label>
+
+                <mat-select formControlName="idUbigeo">
+
+                    @for (dis of lstDistritos();
+                          track dis.idUbigeo) {
+
+                        <mat-option [value]="dis.idUbigeo">
+                            {{ dis.distrito }}
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline"
+                            class="campo-completo">
+
+                <mat-label>Dirección</mat-label>
+
+                <input matInput
+                       formControlName="direccion"
+                       maxlength="250">
+
+                <mat-error>
+                    Ingrese una dirección válida
+                </mat-error>
+
+            </mat-form-field>
+
+        </div>
+
+        <h3 class="seccion-titulo">
+
+            <mat-icon>straighten</mat-icon>
+            Características y precio
+
+        </h3>
+
+        <div class="form-grid">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Área (m²)</mat-label>
+
+                <input matInput
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       formControlName="area">
+
+                <mat-error>Ingrese un área válida</mat-error>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Habitaciones</mat-label>
+
+                <input matInput
+                       type="number"
+                       min="0"
+                       step="1"
+                       formControlName="habitaciones">
+
+                <mat-error>
+                    Ingrese una cantidad válida
+                </mat-error>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline"
+                            class="campo-completo">
+
+                <mat-label>Precio de alquiler mensual</mat-label>
+
+                <span matTextPrefix>S/&nbsp;</span>
+
+                <input matInput
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       formControlName="precio">
+
+                <mat-error>
+                    Ingrese un precio mayor a cero
+                </mat-error>
+
+            </mat-form-field>
+
+        </div>
+
+        <div class="aviso">
+
+            <mat-icon>info</mat-icon>
+
+            <span>
+                Los cambios de precio no modifican los contratos
+                existentes. No se permite cambiar de propietario
+                cuando el inmueble tiene historial de contratos.
+            </span>
+
+        </div>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="guardando() || cargando()"
+                (click)="cancelar()">
+
+            Cancelar
+
+        </button>
+
+        <button mat-flat-button
+                type="submit"
+                class="btn-guardar"
+                [disabled]="guardando()
+                    || cargando()
+                    || !cargaCorrecta()
+                    || form.invalid">
+
+            <mat-icon>save</mat-icon>
+
+            {{ guardando()
+                ? 'Guardando...'
+                : 'Guardar cambios' }}
+
+        </button>
+
+    </mat-dialog-actions>
+
+</form>

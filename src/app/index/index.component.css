@@ -1,0 +1,480 @@
+/* ========================================
+   NIDO - DASHBOARD PRINCIPAL
+   ======================================== */
+
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.dashboard {
+    margin-left: var(--nido-sidebar-width, 240px);
+    min-height: 100vh;
+    background: #F3F5F7;
+    color: #092F3B;
+}
+
+/* ========================================
+   BARRA SUPERIOR
+   ======================================== */
+
+.topbar {
+    min-height: 72px;
+    padding: 12px 30px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E0E6E8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.topbar-titulo mat-icon {
+    color: #20596A;
+}
+
+.topbar-derecha {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.fecha-actual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #647478;
+    font-size: 13px;
+}
+
+.fecha-actual mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 1px solid #E0E6E8;
+    padding-left: 24px;
+}
+
+.usuario-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #E3EEF0;
+    color: #0D3D4C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.usuario-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usuario-nombre {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.usuario-rol {
+    color: #647478;
+    font-size: 11px;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+   ======================================== */
+
+.dashboard-content {
+    padding: 28px 30px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* ========================================
+   BIENVENIDA
+   ======================================== */
+
+.bienvenida {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        120deg,
+        #092F3B,
+        #0D3D4C,
+        #20596A
+    );
+    color: #FFFFFF;
+    padding: 32px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.bienvenida-info {
+    position: relative;
+    z-index: 1;
+}
+
+.linea-acento {
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: #D6A344;
+    margin-bottom: 18px;
+}
+
+.bienvenida-etiqueta {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #A4C5CC;
+}
+
+.bienvenida h1 {
+    margin: 12px 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.bienvenida p {
+    color: #C5D9DE;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.bienvenida-icono {
+    font-size: 155px;
+    width: 155px;
+    height: 155px;
+    color: rgba(255,255,255,0.10);
+    flex-shrink: 0;
+}
+
+.sesion-activa {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 20px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.10);
+    color: #D5E5E8;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.sesion-activa mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+}
+
+/* ========================================
+   SECCIONES
+   ======================================== */
+
+.seccion {
+    margin-bottom: 28px;
+}
+
+.seccion-titulo {
+    margin-bottom: 16px;
+}
+
+.seccion-titulo h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #092F3B;
+    margin: 0 0 5px;
+}
+
+.seccion-titulo p {
+    font-size: 13px;
+    color: #647478;
+    margin: 0;
+}
+
+/* ========================================
+   INDICADORES
+   ======================================== */
+
+.indicadores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.indicador {
+    background: #FFFFFF;
+    border: 1px solid #E0E6E8;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(9,47,59,0.04);
+}
+
+.indicador-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.icono-verde {
+    background: #E3EEF0;
+    color: #0D3D4C;
+}
+
+.icono-azul {
+    background: #E5EDF7;
+    color: #42658A;
+}
+
+.icono-dorado {
+    background: #FAF1DF;
+    color: #A77B29;
+}
+
+.indicador-titulo {
+    font-size: 13px;
+    color: #647478;
+    font-weight: 500;
+}
+
+.indicador-valor {
+    display: block;
+    font-size: 30px;
+    color: #092F3B;
+    margin: 10px 0;
+}
+
+.indicador-detalle {
+    font-size: 11px;
+    color: #647478;
+}
+
+/* ========================================
+   GRÁFICOS
+   ======================================== */
+
+.graficos-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.grafico-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E6E8;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(9,47,59,0.04);
+}
+
+.grafico-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.grafico-header h3 {
+    color: #092F3B;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.grafico-header p {
+    color: #647478;
+    font-size: 12px;
+    margin: 0;
+}
+
+.grafico-header mat-icon {
+    color: #20596A;
+}
+
+.grafico-pendiente {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #647478;
+    font-size: 12px;
+}
+
+.grafico-pendiente mat-icon {
+    font-size: 65px;
+    width: 65px;
+    height: 65px;
+    color: #B8CDD2;
+}
+
+/* ========================================
+   ACCESOS RÁPIDOS
+   ======================================== */
+
+.accesos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.acceso-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E0E6E8;
+    border-radius: 10px;
+    color: #092F3B;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.acceso-card:hover {
+    border-color: #20596A;
+    background: #F8FBFC;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(9,47,59,0.08);
+}
+
+.acceso-icono {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #E3EEF0;
+    color: #0D3D4C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.acceso-flecha {
+    margin-left: auto;
+    color: #647478;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+   ======================================== */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 20px 0 5px;
+    color: #647478;
+    font-size: 11px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+    .indicadores-grid,
+    .accesos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .graficos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fecha-actual,
+    .bienvenida-icono {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .indicadores-grid,
+    .accesos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .usuario {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .bienvenida {
+        padding: 22px;
+    }
+
+    .bienvenida h1 {
+        font-size: 24px;
+    }
+
+}
+/* ========================================
+   GRÁFICOS DINÁMICOS
+   ======================================== */
+
+.grafico-contenedor {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    margin-top: 22px;
+    min-width: 0;
+}
+
+.grafico-card {
+    min-width: 0;
+}
+
+.grafico-contenedor canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    .grafico-contenedor {
+        height: 210px;
+    }
+
+}

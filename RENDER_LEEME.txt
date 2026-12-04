@@ -1,0 +1,5 @@
+Static Site; branch main; Root Directory vacio.
+Build Command: npm ci --legacy-peer-deps && npm run build:render
+Publish Directory: dist/nido-front-end/browser
+Variables: BACKEND_URL (origen HTTPS del backend, sin /api), NODE_VERSION=22, SKIP_INSTALL_DEPS=true
+Rewrite: /* -> /index.html (Rewrite).

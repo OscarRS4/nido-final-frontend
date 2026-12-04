@@ -1,0 +1,340 @@
+<app-menu></app-menu>
+
+<div class="reporte-contenedor">
+
+  <div class="cabecera">
+
+    <div>
+      <h1>{{ config.titulo }}</h1>
+      <p>{{ config.descripcion }}</p>
+    </div>
+
+    <mat-icon>analytics</mat-icon>
+
+  </div>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+  }
+
+  <mat-card class="tarjeta">
+
+    <div class="titulo-seccion">
+      <mat-icon>filter_alt</mat-icon>
+      <h2>Filtros del reporte</h2>
+    </div>
+
+    <div class="form-grid">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>{{ config.categoria }}</mat-label>
+
+        <mat-select [(ngModel)]="filtroCategoria">
+
+          <mat-option value="">Todos</mat-option>
+
+          @for (item of categorias(); track item) {
+            <mat-option [value]="item">
+              {{ item }}
+            </mat-option>
+          }
+
+        </mat-select>
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Estado</mat-label>
+
+        <mat-select [(ngModel)]="filtroEstado">
+
+          <mat-option value="">Todos</mat-option>
+
+          @for (item of estados(); track item) {
+            <mat-option [value]="item">
+              {{ item }}
+            </mat-option>
+          }
+
+        </mat-select>
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Búsqueda rápida</mat-label>
+
+        <input matInput
+               [(ngModel)]="filtroTexto"
+               (keyup.enter)="aplicarFiltros()">
+
+        <mat-icon matSuffix>search</mat-icon>
+
+      </mat-form-field>
+
+    </div>
+
+    <div class="acciones">
+
+      <button mat-stroked-button
+              (click)="limpiar()">
+
+        <mat-icon>cleaning_services</mat-icon>
+        Limpiar
+
+      </button>
+
+      <button mat-flat-button
+              class="btn-principal"
+              (click)="aplicarFiltros()">
+
+        <mat-icon>search</mat-icon>
+        Filtrar
+
+      </button>
+
+    </div>
+
+  </mat-card>
+
+  <div class="indicadores">
+
+    <mat-card class="indicador">
+
+      <div class="indicador-icono">
+        <mat-icon>assignment</mat-icon>
+      </div>
+
+      <div>
+        <span>Total de registros</span>
+        <h2>{{ filtrados().length }}</h2>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="indicador">
+
+      <div class="indicador-icono dorado">
+        <mat-icon>category</mat-icon>
+      </div>
+
+      <div>
+        <span>Categorías encontradas</span>
+        <h2>{{ cantidadCategorias }}</h2>
+      </div>
+
+    </mat-card>
+
+    @if (config.monetario) {
+
+      <mat-card class="indicador">
+
+        <div class="indicador-icono">
+          <mat-icon>payments</mat-icon>
+        </div>
+
+        <div>
+          <span>{{ etiquetaMonto }}</span>
+          <h2>S/ {{ totalMonto | number:'1.2-2' }}</h2>
+        </div>
+
+      </mat-card>
+
+    }
+
+  </div>
+
+  <div class="graficos-grid">
+
+    <mat-card class="tarjeta">
+
+      <div class="titulo-seccion">
+        <mat-icon>bar_chart</mat-icon>
+        <h2>{{ config.tituloBarras }}</h2>
+      </div>
+
+      <div class="grafico">
+
+        <canvas baseChart
+                #graficoBarras
+                [type]="'bar'"
+                [data]="barData()"
+                [options]="barOptions">
+        </canvas>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="tarjeta">
+
+      <div class="titulo-seccion">
+        <mat-icon>donut_large</mat-icon>
+        <h2>{{ config.tituloCircular }}</h2>
+      </div>
+
+      <div class="grafico">
+
+        <canvas baseChart
+                #graficoCircular
+                [type]="'doughnut'"
+                [data]="pieData()"
+                [options]="pieOptions">
+        </canvas>
+
+      </div>
+
+    </mat-card>
+
+  </div>
+
+  <mat-card class="tarjeta">
+
+    <div class="tabla-encabezado">
+
+      <div class="titulo-seccion">
+        <mat-icon>list_alt</mat-icon>
+        <h2>Detalle del reporte</h2>
+      </div>
+
+      <div class="acciones-exportar">
+
+        <button mat-flat-button
+                class="btn-pdf"
+                [disabled]="cargando() || !filtrados().length"
+                (click)="exportarPdf()">
+
+          <mat-icon>picture_as_pdf</mat-icon>
+          Exportar PDF
+
+        </button>
+
+        <button mat-flat-button
+                class="btn-excel"
+                [disabled]="cargando() || !filtrados().length"
+                (click)="exportarExcel()">
+
+          <mat-icon>table_view</mat-icon>
+          Exportar Excel
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="tabla-responsive">
+
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="id">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            ID
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.id }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="detalle">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Detalle
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.detalle }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="categoria">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ config.categoria }}
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.categoria }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="estado">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Estado
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+
+            <span class="estado"
+                  [class.positivo]="
+                    obj.estado === 'ACTIVO' ||
+                    obj.estado === 'VIGENTE' ||
+                    obj.estado === 'PAGADA' ||
+                    obj.estado === 'DISPONIBLE' ||
+                    obj.estado === 'REGISTRADO'"
+                  [class.pendiente]="obj.estado === 'PENDIENTE'"
+                  [class.parcial]="
+                    obj.estado === 'PARCIAL' ||
+                    obj.estado === 'ALQUILADO'">
+
+              {{ obj.estado }}
+
+            </span>
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="monto">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Monto (S/)
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            S/ {{ obj.monto | number:'1.2-2' }}
+          </td>
+
+        </ng-container>
+
+        <tr mat-header-row
+            *matHeaderRowDef="displayedColumns">
+        </tr>
+
+        <tr mat-row
+            *matRowDef="let row; columns: displayedColumns">
+        </tr>
+
+        <tr *matNoDataRow>
+
+          <td class="sin-datos"
+              [attr.colspan]="displayedColumns.length">
+
+            No se encontraron registros.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+    <mat-paginator
+      [pageSize]="5"
+      [pageSizeOptions]="[5,10,20,50]"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </mat-card>
+
+</div>

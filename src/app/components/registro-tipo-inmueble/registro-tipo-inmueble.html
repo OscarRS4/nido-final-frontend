@@ -1,0 +1,103 @@
+<app-menu></app-menu>
+
+<div class="registro-contenedor">
+
+  <div class="cabecera">
+
+    <div>
+      <h1>Registro de tipo de inmueble</h1>
+      <p>Administra las categorías de propiedades de Nido.</p>
+    </div>
+
+    <mat-icon>domain</mat-icon>
+
+  </div>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+  }
+
+  <mat-card class="tarjeta">
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+
+      <div class="titulo-seccion">
+        <mat-icon>assignment</mat-icon>
+        <h2>Información del tipo de inmueble</h2>
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Nombre</mat-label>
+
+          <input matInput
+                 formControlName="nombre"
+                 placeholder="Ej. Departamento"
+                 maxlength="100">
+
+          <mat-icon matSuffix>domain</mat-icon>
+
+          @if (form.controls.nombre.invalid) {
+            <mat-error>Ingrese un nombre válido</mat-error>
+          }
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Estado</mat-label>
+
+          <mat-select formControlName="estado">
+            <mat-option value="ACTIVO">Activo</mat-option>
+            <mat-option value="INACTIVO">Inactivo</mat-option>
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="campo-completo">
+
+          <mat-label>Descripción</mat-label>
+
+          <textarea matInput
+                    formControlName="descripcion"
+                    rows="4"
+                    maxlength="250"
+                    placeholder="Descripción del tipo de inmueble">
+          </textarea>
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="acciones">
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="cargando()"
+                (click)="limpiar()">
+
+          <mat-icon>cleaning_services</mat-icon>
+          Limpiar
+
+        </button>
+
+        <button mat-flat-button
+                type="submit"
+                class="btn-registrar"
+                [disabled]="cargando()">
+
+          <mat-icon>save</mat-icon>
+          Registrar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>

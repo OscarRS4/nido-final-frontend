@@ -1,0 +1,238 @@
+<!-- Usuario con sesión activa -->
+<ng-container *ngIf="isLogged; else loggedOut">
+
+    <app-menu></app-menu>
+
+    <div class="sesion-activa" *ngIf="perfil">
+
+        <div class="perfil-avatar">
+            {{ iniciales() }}
+        </div>
+
+        <h2>{{ perfil.nombreCompleto }}</h2>
+
+        <span class="perfil-estado">
+            Sesión activa
+        </span>
+
+        <div class="perfil-roles">
+            <span *ngFor="let rol of perfil.roles">
+                {{ rol }}
+            </span>
+        </div>
+
+    </div>
+
+</ng-container>
+
+
+<!-- Usuario sin sesión -->
+<ng-template #loggedOut>
+
+    <main class="login-container">
+
+        <!-- Panel izquierdo -->
+        <section class="login-brand">
+
+            <div class="brand-header">
+
+                <div class="brand-logo">
+                    <mat-icon>home</mat-icon>
+                </div>
+
+                <span class="brand-name">Nido</span>
+
+            </div>
+
+            <div class="brand-content">
+
+                <div class="brand-illustration">
+
+                    <svg viewBox="0 0 320 220"
+                         xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linejoin="round">
+
+                        <path d="M30 195 H290"/>
+
+                        <!-- Edificio izquierdo -->
+                        <path d="M50 195 V85 H125 V195"/>
+
+                        <rect x="65" y="100" width="16" height="20"/>
+                        <rect x="94" y="100" width="16" height="20"/>
+                        <rect x="65" y="135" width="16" height="20"/>
+                        <rect x="94" y="135" width="16" height="20"/>
+                        <rect x="78" y="170" width="20" height="25"/>
+
+                        <!-- Edificio central -->
+                        <path d="M125 195 V40 H205 V195"/>
+
+                        <rect x="140" y="58" width="18" height="22"/>
+                        <rect x="172" y="58" width="18" height="22"/>
+                        <rect x="140" y="95" width="18" height="22"/>
+                        <rect x="172" y="95" width="18" height="22"/>
+                        <rect x="140" y="132" width="18" height="22"/>
+                        <rect x="172" y="132" width="18" height="22"/>
+                        <rect x="154" y="170" width="22" height="25"/>
+
+                        <!-- Edificio derecho -->
+                        <path d="M205 195 V105 H270 V195"/>
+
+                        <rect x="218" y="120" width="14" height="18"/>
+                        <rect x="244" y="120" width="14" height="18"/>
+                        <rect x="218" y="150" width="14" height="18"/>
+                        <rect x="244" y="150" width="14" height="18"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="brand-line"></div>
+
+                <h1>
+                    Gestiona tus inmuebles<br>
+                    desde un solo lugar.
+                </h1>
+
+                <p>
+                    Propietarios, contratos y pagos.
+                    Todo conectado en Nido.
+                </p>
+
+            </div>
+
+            <div class="brand-footer">
+                Sistema de Gestión Inmobiliaria
+            </div>
+
+        </section>
+
+
+        <!-- Panel derecho -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <div class="login-header">
+
+                    <span class="login-label">
+                        BIENVENIDO A NIDO
+                    </span>
+
+                    <h2>Iniciar sesión</h2>
+
+                    <p>
+                        Ingresa tus credenciales para continuar.
+                    </p>
+
+                </div>
+
+                <form #f="ngForm"
+                      (ngSubmit)="onLogin()"
+                      novalidate>
+
+                    <!-- Usuario -->
+                    <mat-form-field appearance="outline"
+                                    class="campo">
+
+                        <mat-label>Usuario</mat-label>
+
+                        <mat-icon matPrefix>person_outline</mat-icon>
+
+                        <input matInput
+                               type="text"
+                               name="login"
+                               placeholder="Ingresa tu usuario"
+                               autocomplete="username"
+                               [(ngModel)]="loginUsuario.login"
+                               required>
+
+                        <mat-error>
+                            Ingresa tu usuario
+                        </mat-error>
+
+                    </mat-form-field>
+
+
+                    <!-- Contraseña -->
+                    <mat-form-field appearance="outline"
+                                    class="campo">
+
+                        <mat-label>Contraseña</mat-label>
+
+                        <mat-icon matPrefix>lock_outline</mat-icon>
+
+                        <input matInput
+                               [type]="verPassword ? 'text' : 'password'"
+                               name="password"
+                               placeholder="Ingresa tu contraseña"
+                               autocomplete="current-password"
+                               [(ngModel)]="loginUsuario.password"
+                               required>
+
+                        <button mat-icon-button
+                                matSuffix
+                                type="button"
+                                (click)="verPassword = !verPassword"
+                                [attr.aria-label]="verPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+
+                            <mat-icon>
+                                {{ verPassword ? 'visibility_off' : 'visibility' }}
+                            </mat-icon>
+
+                        </button>
+
+                        <mat-error>
+                            Ingresa tu contraseña
+                        </mat-error>
+
+                    </mat-form-field>
+
+
+                    <!-- Botón de inicio de sesión -->
+                    <button mat-flat-button
+                            type="submit"
+                            class="btn-login"
+                            [disabled]="!f.valid || cargando">
+
+                        <span class="btn-content" *ngIf="!cargando">
+
+                            <mat-icon>login</mat-icon>
+
+                            Iniciar sesión
+
+                        </span>
+
+                        <span class="btn-content" *ngIf="cargando">
+
+                            <mat-spinner diameter="20"></mat-spinner>
+
+                            Ingresando...
+
+                        </span>
+
+                    </button>
+
+                </form>
+
+                <div class="login-security">
+
+                    <mat-icon>verified_user</mat-icon>
+
+                    <span>Acceso seguro al sistema</span>
+
+                </div>
+
+            </div>
+
+            <footer class="login-footer">
+                © 2026 Nido · Gestión inmobiliaria
+            </footer>
+
+        </section>
+
+    </main>
+
+</ng-template>

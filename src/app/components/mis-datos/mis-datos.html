@@ -1,0 +1,102 @@
+<app-menu></app-menu>
+
+<div class="portal-contenedor">
+
+    <div class="encabezado">
+        <div>
+            <h1>Mis datos</h1>
+            <p>Información personal de tu cuenta.</p>
+        </div>
+        <mat-icon>person</mat-icon>
+    </div>
+
+    <div class="perfil" *ngIf="datos as d">
+
+        <div class="perfil-cabecera">
+
+            <div class="avatar">
+                <mat-icon>person</mat-icon>
+            </div>
+
+            <div>
+                <h2>{{ d.nombres }} {{ d.apellidos }}</h2>
+                <span class="rol">{{ d.rol }}</span>
+            </div>
+
+        </div>
+
+        <h3>Información personal</h3>
+
+        <div class="datos-grid">
+
+            <div>
+                <label>Nombres</label>
+                <strong>{{ d.nombres }}</strong>
+            </div>
+
+            <div>
+                <label>Apellidos</label>
+                <strong>{{ d.apellidos }}</strong>
+            </div>
+
+            <div>
+                <label>DNI</label>
+                <strong>{{ d.dni }}</strong>
+            </div>
+
+            <div>
+                <label>Teléfono</label>
+                <strong>{{ d.telefono }}</strong>
+            </div>
+
+            <div>
+                <label>Correo electrónico</label>
+                <strong>{{ d.correo }}</strong>
+            </div>
+
+            <div>
+                <label>Dirección</label>
+                <strong>{{ d.direccion }}</strong>
+            </div>
+
+            <div>
+                <label>Departamento</label>
+                <strong>{{ d.departamento }}</strong>
+            </div>
+
+            <div>
+                <label>Provincia</label>
+                <strong>{{ d.provincia }}</strong>
+            </div>
+
+            <div>
+                <label>Distrito</label>
+                <strong>{{ d.distrito }}</strong>
+            </div>
+
+        </div>
+
+        <h3>Información de la cuenta</h3>
+
+        <div class="datos-grid">
+
+            <div>
+                <label>Usuario</label>
+                <strong>{{ d.login }}</strong>
+            </div>
+
+            <div>
+                <label>Rol</label>
+                <strong>{{ d.rol }}</strong>
+            </div>
+
+            <div>
+                <label>Estado</label>
+                <strong>{{ d.estado }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

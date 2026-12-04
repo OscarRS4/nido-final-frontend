@@ -1,0 +1,235 @@
+<app-menu></app-menu>
+
+<div class="registro-contenedor">
+
+    <div class="encabezado">
+
+        <div>
+            <h1>Registro de propietario</h1>
+            <p>Registra un propietario y crea su cuenta de acceso.</p>
+        </div>
+
+        <mat-icon>person_add</mat-icon>
+
+    </div>
+
+    <mat-card class="tarjeta">
+
+        @if (cargando || cargandoUbigeo) {
+            <mat-progress-bar mode="indeterminate">
+            </mat-progress-bar>
+        }
+
+        <form [formGroup]="formsRegistra" (ngSubmit)="registra()">
+
+            <!-- INFORMACIÓN PERSONAL -->
+
+            <div class="seccion-titulo">
+                <mat-icon>person</mat-icon>
+                <h2>Información personal</h2>
+            </div>
+
+            <div class="form-grid">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombres</mat-label>
+                    <input matInput formControlName="nombres">
+                    <mat-error>Ingrese los nombres</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Apellidos</mat-label>
+                    <input matInput formControlName="apellidos">
+                    <mat-error>Ingrese los apellidos</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>DNI</mat-label>
+                    <input matInput formControlName="dni"
+                           maxlength="8" inputmode="numeric">
+                    <mat-icon matSuffix>badge</mat-icon>
+                    <mat-error>Ingrese un DNI de 8 dígitos</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Teléfono</mat-label>
+                    <input matInput formControlName="telefono"
+                           maxlength="9" inputmode="tel">
+                    <mat-icon matSuffix>phone</mat-icon>
+                    <mat-error>Ingrese 9 dígitos</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Correo electrónico</mat-label>
+                    <input matInput formControlName="correo"
+                           type="email">
+                    <mat-icon matSuffix>mail</mat-icon>
+                    <mat-error>Ingrese un correo válido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Estado</mat-label>
+                    <mat-select formControlName="estado">
+                        <mat-option value="ACTIVO">Activo</mat-option>
+                        <mat-option value="INACTIVO">Inactivo</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+            </div>
+
+            <!-- UBICACIÓN -->
+
+            <div class="seccion-titulo">
+                <mat-icon>location_on</mat-icon>
+                <h2>Información de ubicación</h2>
+            </div>
+
+            <div class="form-grid">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Departamento</mat-label>
+
+                    <mat-select formControlName="departamento"
+                        [disabled]="cargandoUbigeo"
+                        (selectionChange)="cargarProvincias()">
+
+                        @for (dep of lstDepartamentos; track dep) {
+                            <mat-option [value]="dep">
+                                {{ dep }}
+                            </mat-option>
+                        }
+
+                    </mat-select>
+
+                    <mat-error>Seleccione un departamento</mat-error>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Provincia</mat-label>
+
+                    <mat-select formControlName="provincia"
+                        (selectionChange)="cargarDistritos()">
+
+                        @for (pro of lstProvincias; track pro) {
+                            <mat-option [value]="pro">
+                                {{ pro }}
+                            </mat-option>
+                        }
+
+                    </mat-select>
+
+                    <mat-error>Seleccione una provincia</mat-error>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Distrito</mat-label>
+
+                    <mat-select formControlName="idUbigeo">
+
+                        @for (dis of lstDistritos; track dis.idUbigeo) {
+                            <mat-option [value]="dis.idUbigeo">
+                                {{ dis.distrito }}
+                            </mat-option>
+                        }
+
+                    </mat-select>
+
+                    <mat-error>Seleccione un distrito</mat-error>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Dirección</mat-label>
+                    <input matInput formControlName="direccion">
+                    <mat-icon matSuffix>home</mat-icon>
+                    <mat-error>Ingrese la dirección</mat-error>
+                </mat-form-field>
+
+            </div>
+
+            <!-- CUENTA DE ACCESO -->
+
+            <div class="seccion-titulo">
+                <mat-icon>lock</mat-icon>
+                <h2>Información de acceso</h2>
+            </div>
+
+            <div class="form-grid">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Login</mat-label>
+                    <input matInput formControlName="login"
+                           autocomplete="off">
+                    <mat-icon matSuffix>account_circle</mat-icon>
+                    <mat-error>Ingrese el login</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Contraseña</mat-label>
+
+                    <input matInput
+                        formControlName="password"
+                        autocomplete="new-password"
+                        [type]="ocultarPassword ? 'password' : 'text'">
+
+                    <button mat-icon-button
+                        matSuffix type="button"
+                        (click)="ocultarPassword = !ocultarPassword">
+
+                        <mat-icon>
+                            {{ ocultarPassword
+                                ? 'visibility_off'
+                                : 'visibility' }}
+                        </mat-icon>
+
+                    </button>
+
+                    <mat-error>Mínimo 8 caracteres</mat-error>
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="aviso-rol">
+                <mat-icon>verified_user</mat-icon>
+                <span>
+                    Rol asignado automáticamente:
+                    <strong>PROPIETARIO</strong>
+                </span>
+            </div>
+
+            <div class="acciones">
+
+                <button mat-stroked-button
+                    type="button"
+                    [disabled]="cargando || cargandoUbigeo"
+                    (click)="limpiar()">
+
+                    <mat-icon>cleaning_services</mat-icon>
+                    Limpiar
+
+                </button>
+
+                <button mat-flat-button
+                    class="btn-registrar"
+                    type="submit"
+                    [disabled]="cargando || cargandoUbigeo">
+
+                    <mat-icon>save</mat-icon>
+                    Registrar propietario
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+</div>

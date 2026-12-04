@@ -1,0 +1,133 @@
+<app-menu></app-menu>
+
+<div class="registro-contenedor">
+
+  <div class="cabecera">
+    <div>
+      <h1>Registro de contrato</h1>
+      <p>Gestiona los contratos de alquiler de Nido.</p>
+    </div>
+    <mat-icon>description</mat-icon>
+  </div>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <mat-card class="tarjeta">
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+
+      <div class="titulo-seccion">
+        <mat-icon>people</mat-icon>
+        <h2>Información del contrato</h2>
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Inmueble disponible</mat-label>
+
+          <mat-select formControlName="idInmueble"
+                      (selectionChange)="seleccionarInmueble()">
+
+            @for (obj of lstInmuebles(); track obj.idInmueble) {
+              <mat-option [value]="obj.idInmueble">
+                {{ obj.direccion }} - {{ obj.ubigeo.distrito }}
+              </mat-option>
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un inmueble</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Inquilino</mat-label>
+
+          <mat-select formControlName="idInquilino">
+
+            @for (obj of lstInquilinos(); track obj.idInquilino) {
+              <mat-option [value]="obj.idInquilino">
+                {{ obj.nombres }} {{ obj.apellidos }} - {{ obj.dni }}
+              </mat-option>
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un inquilino</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de inicio</mat-label>
+          <input matInput type="date" formControlName="fechaInicio">
+          <mat-error>Ingrese la fecha de inicio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de finalización</mat-label>
+          <input matInput type="date" formControlName="fechafinal">
+          <mat-error>Ingrese la fecha final</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Monto mensual</mat-label>
+          <span matTextPrefix>S/&nbsp;</span>
+          <input matInput type="number"
+                 formControlName="monto" min="0.01" step="0.01">
+          <mat-error>Ingrese un monto válido</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado inicial</mat-label>
+          <input matInput value="VIGENTE" readonly>
+        </mat-form-field>
+
+      </div>
+
+      <div class="resumen-contrato">
+
+        <div>
+          <span>Duración</span>
+          <h2>{{ cantidadCuotas }} meses</h2>
+        </div>
+
+        <div>
+          <span>Cuotas por generar</span>
+          <h2>{{ cantidadCuotas }}</h2>
+        </div>
+
+        <div>
+          <span>Monto total</span>
+          <h2>S/ {{ totalContrato | number:'1.2-2' }}</h2>
+        </div>
+
+      </div>
+
+      <div class="aviso">
+        <mat-icon>info</mat-icon>
+        Las cuotas se generarán automáticamente y el inmueble
+        cambiará a ALQUILADO.
+      </div>
+
+      <div class="acciones">
+
+        <button mat-stroked-button type="button"
+                [disabled]="cargando()" (click)="limpiar()">
+          <mat-icon>cleaning_services</mat-icon>
+          Limpiar
+        </button>
+
+        <button mat-flat-button type="submit"
+                class="btn-registrar" [disabled]="cargando()">
+          <mat-icon>save</mat-icon>
+          Registrar contrato
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>

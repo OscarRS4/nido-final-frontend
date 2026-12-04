@@ -1,0 +1,43 @@
+.portal-contenedor {
+    margin-left: var(--nido-sidebar-width, 240px);
+    padding: 28px;
+    min-height: 100vh;
+    background: #F3F5F7;
+    box-sizing: border-box;
+}
+
+.encabezado {
+    background: #0D3D4C;
+    color: white;
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.encabezado h1 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 26px;
+}
+
+.encabezado p {
+    margin: 0;
+    color: #dbe8ec;
+}
+
+.encabezado mat-icon {
+    color: #D6A344;
+    width: 42px;
+    height: 42px;
+    font-size: 42px;
+}
+
+@media (max-width: 768px) {
+    .portal-contenedor {
+        margin-left: 0;
+        padding: 15px;
+    }
+}

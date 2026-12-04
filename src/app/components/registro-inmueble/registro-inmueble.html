@@ -1,0 +1,282 @@
+<app-menu></app-menu>
+
+<div class="registro-contenedor">
+
+  <div class="cabecera">
+
+    <div>
+      <h1>Registro de inmueble</h1>
+      <p>Registra y administra las propiedades de Nido.</p>
+    </div>
+
+    <mat-icon>home_work</mat-icon>
+
+  </div>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate">
+    </mat-progress-bar>
+  }
+
+  <mat-card class="tarjeta">
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+
+      <div class="titulo-seccion">
+        <mat-icon>domain</mat-icon>
+        <h2>Información general</h2>
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Propietario</mat-label>
+
+          <mat-select formControlName="idPropietario">
+
+            @for (obj of lstPropietarios(); track obj.idPropietario) {
+
+              <mat-option [value]="obj.idPropietario">
+
+                {{ obj.nombres }} {{ obj.apellidos }}
+                - {{ obj.dni }}
+
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un propietario</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Tipo de inmueble</mat-label>
+
+          <mat-select formControlName="idTipoInmueble">
+
+            @for (obj of lstTipos(); track obj.idTipoInmueble) {
+
+              <mat-option [value]="obj.idTipoInmueble">
+                {{ obj.nombre }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un tipo de inmueble</mat-error>
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="titulo-seccion seccion">
+
+        <mat-icon>location_on</mat-icon>
+        <h2>Información de ubicación</h2>
+
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Departamento</mat-label>
+
+          <mat-select
+            formControlName="departamento"
+            (selectionChange)="cargarProvincias()">
+
+            @for (obj of lstDepartamentos(); track obj) {
+
+              <mat-option [value]="obj">
+                {{ obj }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un departamento</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Provincia</mat-label>
+
+          <mat-select
+            formControlName="provincia"
+            (selectionChange)="cargarDistritos()">
+
+            @for (obj of lstProvincias(); track obj) {
+
+              <mat-option [value]="obj">
+                {{ obj }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione una provincia</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Distrito</mat-label>
+
+          <mat-select formControlName="idUbigeo">
+
+            @for (obj of lstDistritos(); track obj.idUbigeo) {
+
+              <mat-option [value]="obj.idUbigeo">
+                {{ obj.distrito }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+          <mat-error>Seleccione un distrito</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Dirección</mat-label>
+
+          <input matInput
+                 formControlName="direccion"
+                 maxlength="250"
+                 placeholder="Av. Lima 450">
+
+          <mat-icon matSuffix>location_on</mat-icon>
+
+          <mat-error>Ingrese una dirección válida</mat-error>
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="titulo-seccion seccion">
+
+        <mat-icon>home</mat-icon>
+        <h2>Características del inmueble</h2>
+
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Área (m²)</mat-label>
+
+          <input matInput
+                 type="number"
+                 formControlName="area"
+                 min="0.01"
+                 step="0.01">
+
+          <mat-error>El área debe ser mayor a cero</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Habitaciones</mat-label>
+
+          <input matInput
+                 type="number"
+                 formControlName="habitaciones"
+                 min="0"
+                 step="1">
+
+          <mat-error>Ingrese una cantidad válida</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Precio de alquiler</mat-label>
+
+          <span matTextPrefix>S/&nbsp;</span>
+
+          <input matInput
+                 type="number"
+                 formControlName="precio"
+                 min="0.01"
+                 step="0.01">
+
+          <mat-error>Ingrese un precio mayor a cero</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Estado inicial</mat-label>
+
+          <input matInput value="DISPONIBLE" readonly>
+
+          <mat-icon matSuffix>check_circle</mat-icon>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline"
+                        class="campo-completo">
+
+          <mat-label>Descripción</mat-label>
+
+          <textarea matInput
+                    formControlName="descripcion"
+                    rows="4"
+                    maxlength="500">
+          </textarea>
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="aviso">
+
+        <mat-icon>info</mat-icon>
+
+        El inmueble se registrará automáticamente
+        con estado DISPONIBLE.
+
+      </div>
+
+      <div class="acciones">
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="cargando()"
+                (click)="limpiar()">
+
+          <mat-icon>cleaning_services</mat-icon>
+          Limpiar
+
+        </button>
+
+        <button mat-flat-button
+                type="submit"
+                class="btn-registrar"
+                [disabled]="cargando()">
+
+          <mat-icon>save</mat-icon>
+          Registrar inmueble
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+</div>

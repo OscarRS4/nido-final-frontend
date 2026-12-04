@@ -1,0 +1,139 @@
+.dialogo-encabezado {
+    background: linear-gradient(135deg, #092F3B, #20596A);
+    color: #FFFFFF;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dialogo-encabezado h2 {
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.dialogo-encabezado p {
+    color: #DCE8EC;
+    margin: 0;
+    font-size: 13px;
+}
+
+.dialogo-encabezado mat-icon {
+    color: #D6A344;
+    font-size: 38px;
+    width: 38px;
+    height: 38px;
+}
+
+mat-dialog-content {
+    padding: 24px !important;
+    max-height: 65vh;
+}
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0D3D4C;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+    margin: 0 0 18px;
+}
+
+.seccion-titulo mat-icon {
+    color: #20596A;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    margin-bottom: 16px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo-password {
+    width: 100%;
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #E6EFF2;
+    color: #20596A;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.aviso mat-icon {
+    flex-shrink: 0;
+}
+
+mat-dialog-actions {
+    padding: 16px 24px !important;
+    border-top: 1px solid #E2E8F0;
+    gap: 8px;
+}
+
+.btn-guardar {
+    background: #0D3D4C !important;
+    color: #FFFFFF !important;
+}
+
+.btn-guardar:disabled {
+    opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    mat-dialog-content {
+        padding: 16px !important;
+    }
+
+}
+.datos-registro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748B;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.estado.disponible {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.estado.alquilado {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}

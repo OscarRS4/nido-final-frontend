@@ -1,0 +1,271 @@
+<app-menu></app-menu>
+<div class="registro-contenedor">
+
+    
+    <div class="encabezado">
+        <mat-icon>person_add</mat-icon>
+
+        <div>
+            <h1>Registro de usuario</h1>
+            <p>Gestión de usuarios y accesos al sistema Nido</p>
+        </div>
+    </div>
+
+    <mat-card class="formulario-card">
+
+        @if (cargando || cargandoRoles) {
+            <mat-progress-bar mode="indeterminate">
+            </mat-progress-bar>
+        }
+
+        <form [formGroup]="formsRegistra"
+              (ngSubmit)="registra()">
+
+            <!-- DATOS PERSONALES -->
+
+            <div class="seccion-titulo">
+                <mat-icon>badge</mat-icon>
+                <h2>Datos personales</h2>
+            </div>
+
+            <p class="seccion-descripcion">
+                Complete la información personal del usuario.
+            </p>
+
+            <div class="form-grid">
+
+                <!-- NOMBRE -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombres</mat-label>
+
+                    <input matInput
+                           formControlName="nombre"
+                           placeholder="Ingrese los nombres">
+
+                    <mat-icon matSuffix>person</mat-icon>
+
+                    @if (formsRegistra.get('nombre')?.hasError('required')) {
+                        <mat-error>Los nombres son obligatorios</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- APELLIDO -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Apellidos</mat-label>
+
+                    <input matInput
+                           formControlName="apellido"
+                           placeholder="Ingrese los apellidos">
+
+                    <mat-icon matSuffix>person</mat-icon>
+
+                    @if (formsRegistra.get('apellido')?.hasError('required')) {
+                        <mat-error>Los apellidos son obligatorios</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- DNI -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>DNI</mat-label>
+
+                    <input matInput
+                           formControlName="dni"
+                           maxlength="8"
+                           inputmode="numeric"
+                           placeholder="Ingrese 8 dígitos">
+
+                    <mat-icon matSuffix>badge</mat-icon>
+
+                    @if (formsRegistra.get('dni')?.hasError('required')) {
+                        <mat-error>El DNI es obligatorio</mat-error>
+                    }
+
+                    @if (formsRegistra.get('dni')?.hasError('pattern')) {
+                        <mat-error>El DNI debe tener 8 dígitos</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- CORREO -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Correo electrónico</mat-label>
+
+                    <input matInput
+                           type="email"
+                           formControlName="correo"
+                           placeholder="usuario@correo.com">
+
+                    <mat-icon matSuffix>email</mat-icon>
+
+                    @if (formsRegistra.get('correo')?.hasError('required')) {
+                        <mat-error>El correo es obligatorio</mat-error>
+                    }
+
+                    @if (formsRegistra.get('correo')?.hasError('email')) {
+                        <mat-error>Ingrese un correo válido</mat-error>
+                    }
+                </mat-form-field>
+
+            </div>
+
+            <div class="separador"></div>
+
+            <!-- DATOS DE ACCESO -->
+
+            <div class="seccion-titulo">
+                <mat-icon>admin_panel_settings</mat-icon>
+                <h2>Datos de acceso</h2>
+            </div>
+
+            <p class="seccion-descripcion">
+                Configure las credenciales y el rol del usuario.
+            </p>
+
+            <div class="form-grid">
+
+                <!-- LOGIN -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre de usuario</mat-label>
+
+                    <input matInput
+                           formControlName="login"
+                           autocomplete="off"
+                           placeholder="Ingrese el login">
+
+                    <mat-icon matSuffix>account_circle</mat-icon>
+
+                    @if (formsRegistra.get('login')?.hasError('required')) {
+                        <mat-error>El login es obligatorio</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- PASSWORD -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Contraseña</mat-label>
+
+                    <input matInput
+                           [type]="ocultarPassword ? 'password' : 'text'"
+                           formControlName="password"
+                           autocomplete="new-password"
+                           placeholder="Mínimo 8 caracteres">
+
+                    <button mat-icon-button
+                            matSuffix
+                            type="button"
+                            [attr.aria-label]="ocultarPassword
+                                ? 'Mostrar contraseña'
+                                : 'Ocultar contraseña'"
+                            (click)="ocultarPassword = !ocultarPassword">
+
+                        <mat-icon>
+                            {{ ocultarPassword
+                                ? 'visibility_off'
+                                : 'visibility' }}
+                        </mat-icon>
+
+                    </button>
+
+                    @if (formsRegistra.get('password')?.hasError('required')) {
+                        <mat-error>La contraseña es obligatoria</mat-error>
+                    }
+
+                    @if (formsRegistra.get('password')?.hasError('minlength')) {
+                        <mat-error>Mínimo 8 caracteres</mat-error>
+                    }
+
+                    @if (formsRegistra.get('password')?.hasError('maxlength')) {
+                        <mat-error>Máximo 72 caracteres</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- ROL -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Rol</mat-label>
+
+                    <mat-select formControlName="idRol">
+
+                        @for (rol of lstRoles; track rol.idRol) {
+
+                            <mat-option [value]="rol.idRol">
+                                {{ rol.nombre }}
+                            </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                    @if (formsRegistra.get('idRol')?.hasError('required')) {
+                        <mat-error>Seleccione un rol</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- ESTADO -->
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Estado</mat-label>
+
+                    <mat-select formControlName="estado">
+
+                        <mat-option value="ACTIVO">
+                            ACTIVO
+                        </mat-option>
+
+                        <mat-option value="INACTIVO">
+                            INACTIVO
+                        </mat-option>
+
+                    </mat-select>
+
+                    @if (formsRegistra.get('estado')?.hasError('required')) {
+                        <mat-error>Seleccione un estado</mat-error>
+                    }
+                </mat-form-field>
+
+            </div>
+
+            <div class="separador"></div>
+
+            <!-- BOTONES -->
+
+            <div class="acciones">
+
+                <button mat-stroked-button
+                        type="button"
+                        class="btn-limpiar"
+                        [disabled]="cargando"
+                        (click)="limpiar()">
+
+                    <mat-icon>cleaning_services</mat-icon>
+                    Limpiar
+
+                </button>
+
+                <button mat-flat-button
+                        type="submit"
+                        class="btn-registrar"
+                        [disabled]="cargando || cargandoRoles">
+
+                    <mat-icon>save</mat-icon>
+
+                    {{ cargando ? 'Registrando...' : 'Registrar usuario' }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <div class="nota">
+        <mat-icon>info</mat-icon>
+        Los campos marcados con (*) son obligatorios.
+    </div>
+
+</div>

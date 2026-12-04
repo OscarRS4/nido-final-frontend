@@ -1,0 +1,74 @@
+/* ========================================
+   NIDO - ESTILOS GLOBALES
+   ======================================== */
+
+:root {
+
+    /* Colores principales */
+    --nido-primary: #0D3D4C;
+    --nido-primary-dark: #092F3B;
+    --nido-primary-light: #20596A;
+    --nido-accent: #D6A344;
+
+    /* Fondos */
+    --nido-background: #F3F5F7;
+    --nido-white: #FFFFFF;
+    --nido-hover: #E3EEF0;
+
+    /* Textos */
+    --nido-text: #092F3B;
+    --nido-text-secondary: #647478;
+
+    /* Estados */
+    --nido-success: #27865C;
+    --nido-danger: #C94A4A;
+    --nido-warning: #D6A344;
+
+    /* Bordes y sombras */
+    --nido-border: #E0E6E8;
+    --nido-radius: 10px;
+    --nido-shadow: 0 4px 16px rgba(9, 47, 59, 0.08);
+
+    /* Dimensiones */
+    --nido-sidebar-width: 250px;
+    --nido-header-height: 70px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--nido-background);
+    color: var(--nido-text);
+    font-size: 14px;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--nido-text);
+}
+
+::selection {
+    background: var(--nido-primary-light);
+    color: var(--nido-white);
+}/* You can add global styles to this file, and also import other style files */

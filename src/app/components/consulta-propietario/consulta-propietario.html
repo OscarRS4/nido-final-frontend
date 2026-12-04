@@ -1,0 +1,344 @@
+<app-menu></app-menu>
+
+<div class="consulta-contenedor">
+
+    <div class="encabezado">
+
+        <div>
+            <h1>Consulta de propietarios</h1>
+            <p>Consulta los propietarios registrados en Nido.</p>
+        </div>
+
+        <mat-icon>groups</mat-icon>
+
+    </div>
+
+    <mat-card class="tarjeta">
+
+        <h2>Filtros de búsqueda</h2>
+
+        <form [formGroup]="formsConsulta"
+              (ngSubmit)="buscar()">
+
+            <div class="form-grid">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Nombre o apellido</mat-label>
+
+                    <input matInput formControlName="nombre">
+
+                    <mat-icon matSuffix>person</mat-icon>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>DNI</mat-label>
+
+                    <input matInput formControlName="dni"
+                           maxlength="8" inputmode="numeric">
+
+                    <mat-icon matSuffix>badge</mat-icon>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Estado</mat-label>
+
+                    <mat-select formControlName="estado">
+
+                        <mat-option value="">Todos</mat-option>
+
+                        <mat-option value="ACTIVO">
+                            Activo
+                        </mat-option>
+
+                        <mat-option value="INACTIVO">
+                            Inactivo
+                        </mat-option>
+
+                    </mat-select>
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="acciones">
+
+                <button mat-stroked-button
+                        type="button"
+                        [disabled]="cargando"
+                        (click)="limpiar(); filtroRapido.value = ''">
+
+                    <mat-icon>cleaning_services</mat-icon>
+                    Limpiar
+
+                </button>
+
+                <button mat-flat-button
+                        class="btn-buscar"
+                        type="submit"
+                        [disabled]="cargando">
+
+                    <mat-icon>search</mat-icon>
+                    Buscar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <mat-card class="tarjeta">
+
+        <div class="tabla-encabezado">
+
+            <div>
+
+                <h2>Propietarios registrados</h2>
+
+                <p>
+                    {{ dataSource.filteredData.length }}
+                    resultado(s) encontrado(s)
+                </p>
+
+            </div>
+
+            <mat-form-field appearance="outline"
+                            class="filtro-rapido">
+
+                <mat-label>Filtro rápido</mat-label>
+
+                <input matInput
+                       #filtroRapido
+                       (input)="aplicarFiltroRapido($event)">
+
+                <mat-icon matSuffix>search</mat-icon>
+
+            </mat-form-field>
+
+        </div>
+
+        @if (cargando) {
+            <mat-progress-bar mode="indeterminate">
+            </mat-progress-bar>
+        }
+
+        <div class="tabla-responsive">
+
+            <table mat-table
+                   [dataSource]="dataSource"
+                   matSort>
+
+                <!-- ID -->
+
+                <ng-container matColumnDef="idPropietario">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        ID
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.idPropietario }}
+                    </td>
+
+                </ng-container>
+
+                <!-- NOMBRE -->
+
+                <ng-container matColumnDef="nombreCompleto">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        Nombre completo
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.nombres }} {{ obj.apellidos }}
+                    </td>
+
+                </ng-container>
+
+                <!-- DNI -->
+
+                <ng-container matColumnDef="dni">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        DNI
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.dni }}
+                    </td>
+
+                </ng-container>
+
+                <!-- TELÉFONO -->
+
+                <ng-container matColumnDef="telefono">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        Teléfono
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.telefono || '-' }}
+                    </td>
+
+                </ng-container>
+
+                <!-- CORREO -->
+
+                <ng-container matColumnDef="correo">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        Correo
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.correo }}
+                    </td>
+
+                </ng-container>
+
+                <!-- DIRECCIÓN -->
+
+                <ng-container matColumnDef="direccion">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        Dirección
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ obj.direccion }}
+                    </td>
+
+                </ng-container>
+
+                <!-- UBIGEO -->
+
+                <ng-container matColumnDef="ubigeo">
+
+                    <th mat-header-cell
+                        *matHeaderCellDef mat-sort-header>
+                        Ubicación
+                    </th>
+
+                    <td mat-cell *matCellDef="let obj">
+                        {{ formatoUbigeo(obj) }}
+                    </td>
+
+                </ng-container>
+
+                <!-- ESTADO -->
+
+                <ng-container matColumnDef="estado">
+
+    <th mat-header-cell
+        *matHeaderCellDef mat-sort-header>
+
+        Estado
+
+    </th>
+
+    <td mat-cell *matCellDef="let obj">
+
+        <div class="estado-switch">
+
+            <mat-slide-toggle
+                class="switch-nido"
+                aria-label="Cambiar estado del propietario"
+                [checked]="obj.estado === 'ACTIVO'"
+                [disabled]="!puedeEditar
+                    || actualizandoEstado || cargando"
+                (change)="cambiarEstado(obj, $event)">
+
+            </mat-slide-toggle>
+
+            <span class="estado"
+                  [class.activo]="obj.estado === 'ACTIVO'"
+                  [class.inactivo]="obj.estado === 'INACTIVO'">
+
+                {{ obj.estado }}
+
+            </span>
+
+        </div>
+
+    </td>
+
+</ng-container>
+<ng-container matColumnDef="acciones">
+
+    <th mat-header-cell *matHeaderCellDef>
+
+        Acciones
+
+    </th>
+
+    <td mat-cell *matCellDef="let obj">
+
+        <button mat-icon-button
+                class="btn-editar"
+                title="Editar propietario"
+                aria-label="Editar propietario"
+                [disabled]="!puedeEditar
+                    || actualizandoEstado || cargando"
+                (click)="editarPropietario(obj)">
+
+            <mat-icon>edit</mat-icon>
+
+        </button>
+
+    </td>
+
+</ng-container>
+
+                <tr mat-header-row
+                    *matHeaderRowDef="displayedColumns">
+                </tr>
+
+                <tr mat-row
+                    *matRowDef="let row; columns: displayedColumns">
+                </tr>
+
+                <tr *matNoDataRow>
+
+                    <td class="sin-resultados"
+                        [attr.colspan]="displayedColumns.length">
+
+                        <mat-icon>search_off</mat-icon>
+
+                        <p>
+                            {{ cargando
+                                ? 'Cargando propietarios...'
+                                : 'No se encontraron propietarios' }}
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+        <mat-paginator
+            [pageSize]="10"
+            [pageSizeOptions]="[5, 10, 25, 50]"
+            showFirstLastButtons>
+
+        </mat-paginator>
+
+    </mat-card>
+
+</div>

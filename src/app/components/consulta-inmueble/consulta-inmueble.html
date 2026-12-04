@@ -1,0 +1,377 @@
+<app-menu></app-menu>
+
+<div class="consulta-contenedor">
+
+  <div class="cabecera">
+
+    <div>
+      <h1>Consulta de inmuebles</h1>
+      <p>Consulta y administra las propiedades registradas.</p>
+    </div>
+
+    <mat-icon>home_work</mat-icon>
+
+  </div>
+
+  <mat-card class="tarjeta">
+
+    <form [formGroup]="form" (ngSubmit)="buscar()">
+
+      <div class="titulo-seccion">
+
+        <mat-icon>filter_alt</mat-icon>
+        <h2>Filtros de búsqueda</h2>
+
+      </div>
+
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Propietario</mat-label>
+
+          <mat-select formControlName="idPropietario">
+
+            <mat-option [value]="-1">Todos</mat-option>
+
+            @for (obj of lstPropietarios(); track obj.idPropietario) {
+
+              <mat-option [value]="obj.idPropietario">
+                {{ obj.nombres }} {{ obj.apellidos }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Tipo de inmueble</mat-label>
+
+          <mat-select formControlName="idTipoInmueble">
+
+            <mat-option [value]="-1">Todos</mat-option>
+
+            @for (obj of lstTipos(); track obj.idTipoInmueble) {
+
+              <mat-option [value]="obj.idTipoInmueble">
+                {{ obj.nombre }}
+              </mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Distrito</mat-label>
+
+          <input matInput
+                 formControlName="distrito"
+                 placeholder="Buscar distrito">
+
+          <mat-icon matSuffix>location_on</mat-icon>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Estado</mat-label>
+
+          <mat-select formControlName="estado">
+
+            <mat-option value="">Todos</mat-option>
+
+            <mat-option value="DISPONIBLE">
+              Disponible
+            </mat-option>
+
+            <mat-option value="ALQUILADO">
+              Alquilado
+            </mat-option>
+            <mat-option value="INACTIVO">
+              Inactivo
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+      </div>
+
+      <div class="acciones">
+
+        <button mat-stroked-button
+                type="button"
+                [disabled]="cargando()"
+                (click)="limpiar()">
+
+          <mat-icon>cleaning_services</mat-icon>
+          Limpiar
+
+        </button>
+
+        <button mat-flat-button
+                type="submit"
+                class="btn-registrar"
+                [disabled]="cargando()">
+
+          <mat-icon>search</mat-icon>
+          Buscar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </mat-card>
+
+  <mat-card class="tarjeta tarjeta-tabla">
+
+    <div class="titulo-seccion">
+
+      <mat-icon>list_alt</mat-icon>
+
+      <h2>Resultados de búsqueda</h2>
+
+      <span class="contador">
+        {{ dataSource.filteredData.length }} registros
+      </span>
+
+    </div>
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Filtro rápido</mat-label>
+
+      <input matInput
+             (input)="aplicarFiltroRapido($event)"
+             placeholder="Buscar en los resultados">
+
+      <mat-icon matSuffix>search</mat-icon>
+
+    </mat-form-field>
+
+    @if (cargando()) {
+      <mat-progress-bar mode="indeterminate">
+      </mat-progress-bar>
+    }
+
+    <div class="tabla-responsive">
+
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="idInmueble">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            ID
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.idInmueble }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="propietario">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Propietario
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+
+            {{ obj.propietario?.nombres }}
+            {{ obj.propietario?.apellidos }}
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="tipoInmueble">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Tipo
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.idTipoInmueble?.nombre }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="distrito">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Distrito
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.ubigeo?.distrito }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="direccion">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Dirección
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.direccion }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="area">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Área
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+
+            @if (obj.area != null) {
+              {{ obj.area | number:'1.2-2' }} m²
+            } @else {
+              -
+            }
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="habitaciones">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Habitaciones
+          </th>
+
+          <td mat-cell *matCellDef="let obj">
+            {{ obj.habitaciones }}
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="precio">
+
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Alquiler
+          </th>
+
+          <td mat-cell *matCellDef="let obj" class="precio">
+
+            S/ {{ obj.precio | number:'1.2-2' }}
+
+          </td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="estado">
+
+    <th mat-header-cell
+        *matHeaderCellDef mat-sort-header>
+
+        Estado
+
+    </th>
+
+    <td mat-cell *matCellDef="let obj">
+
+        <div class="estado-switch">
+
+            <mat-slide-toggle
+                class="switch-nido"
+                aria-label="Cambiar estado del inmueble"
+
+                [checked]="obj.estado !== 'INACTIVO'"
+
+                [disabled]="!puedeEditar
+                    || cargando()
+                    || actualizandoEstado()
+                    || obj.estado === 'ALQUILADO'"
+
+                (change)="cambiarEstado(obj, $event)">
+
+            </mat-slide-toggle>
+
+            <span class="estado"
+                  [class.disponible]="obj.estado === 'DISPONIBLE'"
+                  [class.alquilado]="obj.estado === 'ALQUILADO'">
+
+                {{ obj.estado }}
+
+            </span>
+
+        </div>
+
+    </td>
+
+</ng-container>
+<ng-container matColumnDef="acciones">
+
+    <th mat-header-cell *matHeaderCellDef>
+
+        Acciones
+
+    </th>
+
+    <td mat-cell *matCellDef="let obj">
+
+        <button mat-icon-button
+                class="btn-editar"
+                title="Editar inmueble"
+                aria-label="Editar inmueble"
+
+                [disabled]="!puedeEditar
+                    || cargando()
+                    || actualizandoEstado()"
+
+                (click)="editarInmueble(obj)">
+
+            <mat-icon>edit</mat-icon>
+
+        </button>
+
+    </td>
+
+</ng-container>
+
+        <tr mat-header-row
+            *matHeaderRowDef="displayedColumns">
+        </tr>
+
+        <tr mat-row
+            *matRowDef="let row; columns: displayedColumns">
+        </tr>
+
+        <tr *matNoDataRow>
+
+          <td class="sin-datos"
+              [attr.colspan]="displayedColumns.length">
+
+            No se encontraron inmuebles.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+    <mat-paginator
+      [pageSize]="5"
+      [pageSizeOptions]="[5, 10, 20, 50]"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </mat-card>
+
+</div>

@@ -1,0 +1,360 @@
+<app-menu></app-menu>
+
+<div class="dashboard" *ngIf="isLogged">
+
+    <!-- BARRA SUPERIOR -->
+
+    <header class="topbar">
+
+        <div class="topbar-titulo">
+
+            <mat-icon>dashboard</mat-icon>
+
+            <span>Panel principal</span>
+
+        </div>
+
+        <div class="topbar-derecha">
+
+            <div class="fecha-actual">
+
+                <mat-icon>calendar_today</mat-icon>
+
+                <span>
+                    {{ fechaActual | date:'dd/MM/yyyy' }}
+                </span>
+
+            </div>
+
+            <div class="usuario">
+
+                <div class="usuario-avatar">
+                    {{ iniciales() }}
+                </div>
+
+                <div class="usuario-info">
+
+                    <span class="usuario-nombre">
+                        {{ nombreUsuario }}
+                    </span>
+
+                    <span class="usuario-rol">
+                        {{ roles.join(' · ') }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard-content">
+
+        <!-- BIENVENIDA -->
+
+        <section class="bienvenida">
+
+            <div class="bienvenida-info">
+
+                <div class="linea-acento"></div>
+
+                <span class="bienvenida-etiqueta">
+                    SISTEMA DE GESTIÓN INMOBILIARIA
+                </span>
+
+                <h1>Bienvenido, {{ nombreUsuario }}</h1>
+
+                <p>
+                    Administra tus inmuebles, contratos y pagos
+                    desde un solo lugar.
+                </p>
+
+                <div class="sesion-activa">
+
+                    <mat-icon>verified_user</mat-icon>
+
+                    Sesión activa
+
+                </div>
+
+            </div>
+
+            <mat-icon class="bienvenida-icono">
+                apartment
+            </mat-icon>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="seccion">
+
+            <div class="seccion-titulo">
+
+                <h2>Resumen general</h2>
+
+                <p>Indicadores de la gestión inmobiliaria</p>
+
+            </div>
+
+            <div class="indicadores-grid">
+
+                <!-- INMUEBLES -->
+
+                <mat-card class="indicador">
+
+                    <div class="indicador-icono icono-verde">
+
+                        <mat-icon>apartment</mat-icon>
+
+                    </div>
+
+                    <span class="indicador-titulo">
+                        Total de inmuebles
+                    </span>
+
+                    <strong class="indicador-valor">
+                        {{ totalInmuebles ?? '—' }}
+                    </strong>
+
+                    <span class="indicador-detalle">
+                        Inmuebles registrados
+                    </span>
+
+                </mat-card>
+
+                <!-- CONTRATOS -->
+
+                <mat-card class="indicador">
+
+                    <div class="indicador-icono icono-azul">
+
+                        <mat-icon>description</mat-icon>
+
+                    </div>
+
+                    <span class="indicador-titulo">
+                        Contratos activos
+                    </span>
+
+                    <strong class="indicador-valor">
+                        {{ totalContratos ?? '—' }}
+                    </strong>
+
+                    <span class="indicador-detalle">
+                        Contratos vigentes
+                    </span>
+
+                </mat-card>
+
+                <!-- INQUILINOS -->
+
+                <mat-card class="indicador">
+
+                    <div class="indicador-icono icono-dorado">
+
+                        <mat-icon>groups</mat-icon>
+
+                    </div>
+
+                    <span class="indicador-titulo">
+                        Total de inquilinos
+                    </span>
+
+                    <strong class="indicador-valor">
+                        {{ totalInquilinos ?? '—' }}
+                    </strong>
+
+                    <span class="indicador-detalle">
+                        Inquilinos registrados
+                    </span>
+
+                </mat-card>
+
+                <!-- INGRESOS -->
+
+                <mat-card class="indicador">
+
+                    <div class="indicador-icono icono-verde">
+
+                        <mat-icon>account_balance_wallet</mat-icon>
+
+                    </div>
+
+                    <span class="indicador-titulo">
+                        Ingresos del mes
+                    </span>
+
+                    <strong class="indicador-valor">
+
+                        {{ ingresosMes === null
+                            ? '—'
+                            : (ingresosMes | currency:'PEN':'S/ ')
+                        }}
+
+                    </strong>
+
+                    <span class="indicador-detalle">
+                        Pagos recibidos
+                    </span>
+
+                </mat-card>
+
+            </div>
+
+        </section>
+
+        <!-- GRÁFICOS -->
+
+<section class="seccion">
+
+    <div class="seccion-titulo">
+
+        <h2>Estadísticas</h2>
+
+        <p>Seguimiento de la actividad inmobiliaria</p>
+
+    </div>
+
+    <div class="graficos-grid">
+
+        <!-- INGRESOS MENSUALES -->
+
+        <mat-card class="grafico-card">
+
+            <div class="grafico-header">
+
+                <div>
+                    <h3>Ingresos mensuales</h3>
+                    <p>Evolución de los pagos recibidos</p>
+                </div>
+
+                <mat-icon>bar_chart</mat-icon>
+
+            </div>
+
+            <div class="grafico-contenedor"
+                 *ngIf="datosCargados">
+
+                <canvas baseChart
+                    [data]="ingresosChartData"
+                    [options]="ingresosChartOptions"
+                    [type]="'bar'">
+                </canvas>
+
+            </div>
+
+            <div class="grafico-pendiente"
+                 *ngIf="!datosCargados">
+
+                <mat-icon>insert_chart_outlined</mat-icon>
+
+                <span>
+                    {{ errorDashboard
+                        ? 'No se pudieron cargar los datos'
+                        : 'Cargando información...' }}
+                </span>
+
+            </div>
+
+        </mat-card>
+
+        <!-- ESTADO DE INMUEBLES -->
+
+        <mat-card class="grafico-card">
+
+            <div class="grafico-header">
+
+                <div>
+                    <h3>Estado de inmuebles</h3>
+                    <p>Distribución de los inmuebles</p>
+                </div>
+
+                <mat-icon>donut_large</mat-icon>
+
+            </div>
+
+            <div class="grafico-contenedor"
+                 *ngIf="datosCargados">
+
+                <canvas baseChart
+                    [data]="inmueblesChartData"
+                    [options]="inmueblesChartOptions"
+                    [type]="'doughnut'">
+                </canvas>
+
+            </div>
+
+            <div class="grafico-pendiente"
+                 *ngIf="!datosCargados">
+
+                <mat-icon>donut_large</mat-icon>
+
+                <span>
+                    {{ errorDashboard
+                        ? 'No se pudieron cargar los datos'
+                        : 'Cargando información...' }}
+                </span>
+
+            </div>
+
+        </mat-card>
+
+    </div>
+
+</section>
+
+        <!-- ACCESOS RÁPIDOS -->
+
+        <section class="seccion"
+                 *ngIf="accesosRapidos.length > 0">
+
+            <div class="seccion-titulo">
+
+                <h2>Accesos rápidos</h2>
+
+                <p>Principales operaciones del sistema</p>
+
+            </div>
+
+            <div class="accesos-grid">
+
+                <a *ngFor="let item of accesosRapidos"
+                   class="acceso-card"
+                   [routerLink]="['/', item.ruta]">
+
+                    <div class="acceso-icono">
+
+                        <mat-icon>
+                            {{ icono(item.ruta) }}
+                        </mat-icon>
+
+                    </div>
+
+                    <span>
+                        {{ formatoNombre(item.nombre) }}
+                    </span>
+
+                    <mat-icon class="acceso-flecha">
+                        chevron_right
+                    </mat-icon>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer class="dashboard-footer">
+
+            Nido © 2026 · Sistema de Gestión Inmobiliaria
+
+        </footer>
+
+    </main>
+
+</div>

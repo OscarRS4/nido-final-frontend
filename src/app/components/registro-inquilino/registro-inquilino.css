@@ -1,0 +1,145 @@
+.registro-contenedor {
+    margin-left: var(--nido-sidebar-width, 240px);
+    min-height: 100vh;
+    background: #F3F5F7;
+    padding: 30px;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+.encabezado {
+    background: linear-gradient(135deg, #092F3B, #20596A);
+    color: #FFFFFF;
+    padding: 26px 30px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.encabezado h1 {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.encabezado p {
+    color: #DCE8EC;
+    font-size: 14px;
+    margin: 0;
+}
+
+.encabezado mat-icon {
+    color: #D6A344;
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+}
+
+.tarjeta {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(9, 47, 59, 0.06);
+}
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin: 10px 0 22px;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.seccion-titulo h2 {
+    color: #092F3B;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.seccion-titulo mat-icon {
+    color: #20596A;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin-bottom: 15px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.aviso-rol {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #E6EFF2;
+    color: #20596A;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.acciones button {
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+.btn-registrar {
+    background: #0D3D4C !important;
+    color: #FFFFFF !important;
+}
+
+.btn-registrar:disabled {
+    opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+
+    .registro-contenedor {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        padding: 18px;
+    }
+
+    .encabezado h1 {
+        font-size: 22px;
+    }
+
+    .encabezado mat-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones button {
+        width: 100%;
+    }
+}

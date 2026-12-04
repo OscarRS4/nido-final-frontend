@@ -1,0 +1,328 @@
+<app-menu></app-menu>
+
+<div class="consulta-contenedor">
+
+    <div class="encabezado">
+        <div>
+            <h1>Consulta de usuarios</h1>
+            <p>Consulta los usuarios registrados en el sistema Nido.</p>
+        </div>
+
+        <mat-icon>manage_accounts</mat-icon>
+    </div>
+
+    <mat-card class="tarjeta">
+
+        <h2>Filtros de búsqueda</h2>
+
+        <form [formGroup]="formsConsulta" (ngSubmit)="buscar()">
+
+            <div class="form-grid">
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Nombre o apellido</mat-label>
+                    <input matInput formControlName="nombre"
+                           placeholder="Ingrese un nombre">
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>DNI</mat-label>
+                    <input matInput formControlName="dni"
+                           maxlength="8" inputmode="numeric">
+                    <mat-icon matSuffix>badge</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Rol</mat-label>
+
+                    <mat-select formControlName="idRol">
+
+                        <mat-option [value]="-1">
+                            Todos
+                        </mat-option>
+
+                        @for (rol of lstRoles; track rol.idRol) {
+                            <mat-option [value]="rol.idRol">
+                                {{ rol.nombre }}
+                            </mat-option>
+                        }
+
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Estado</mat-label>
+
+                    <mat-select formControlName="estado">
+                        <mat-option value="">Todos</mat-option>
+                        <mat-option value="ACTIVO">Activo</mat-option>
+                        <mat-option value="INACTIVO">Inactivo</mat-option>
+                    </mat-select>
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="acciones">
+
+                <button mat-stroked-button
+                        type="button"
+                        [disabled]="cargando"
+                        (click)="limpiar(); filtroRapido.value = ''">
+
+                    <mat-icon>cleaning_services</mat-icon>
+                    Limpiar
+
+                </button>
+
+                <button mat-flat-button
+                        class="btn-buscar"
+                        type="submit"
+                        [disabled]="cargando">
+
+                    <mat-icon>search</mat-icon>
+                    Buscar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <mat-card class="tarjeta">
+
+        <div class="tabla-encabezado">
+
+            <div>
+                <h2>Usuarios registrados</h2>
+
+                <p>
+                    {{ dataSource.filteredData.length }}
+                    resultado(s) encontrado(s)
+                </p>
+            </div>
+
+            <mat-form-field appearance="outline"
+                            class="filtro-rapido">
+
+                <mat-label>Filtro rápido</mat-label>
+
+                <input matInput
+                       #filtroRapido
+                       (keyup)="aplicarFiltroRapido($event)">
+
+                <mat-icon matSuffix>search</mat-icon>
+
+            </mat-form-field>
+
+        </div>
+
+        @if (cargando) {
+            <mat-progress-bar mode="indeterminate">
+            </mat-progress-bar>
+        }
+
+        <div class="tabla-responsive">
+
+            <table mat-table [dataSource]="dataSource" matSort>
+
+                <!-- ID -->
+                <ng-container matColumnDef="idUsuario">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        ID
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.idUsuario }}
+                    </td>
+
+                </ng-container>
+
+                <!-- Nombre -->
+                <ng-container matColumnDef="nombreCompleto">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        Nombre completo
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.nombreCompleto }}
+                    </td>
+
+                </ng-container>
+
+                <!-- DNI -->
+                <ng-container matColumnDef="dni">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        DNI
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.dni }}
+                    </td>
+
+                </ng-container>
+
+                <!-- Login -->
+                <ng-container matColumnDef="login">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        Login
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.login }}
+                    </td>
+
+                </ng-container>
+
+                <!-- Correo -->
+                <ng-container matColumnDef="correo">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        Correo
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.correo }}
+                    </td>
+
+                </ng-container>
+
+                <!-- Rol -->
+                <ng-container matColumnDef="rol">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        Rol
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+
+                        <span class="rol">
+                            {{ usuario.rol || 'SIN ROL' }}
+                        </span>
+
+                    </td>
+
+                </ng-container>
+
+                <!-- Estado -->
+                <ng-container matColumnDef="estado">
+
+    <th mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header>
+
+        Estado
+
+    </th>
+
+    <td mat-cell *matCellDef="let usuario">
+
+        <div class="estado-switch">
+
+            <mat-slide-toggle
+                class="switch-nido"
+                [checked]="usuario.estado === 'ACTIVO'"
+                [disabled]="
+                    usuario.idUsuario === idUsuarioSesion
+                    || actualizandoEstado
+                    || cargando
+                "
+                [aria-label]="'Cambiar estado de ' + usuario.login"
+                (change)="cambiarEstado(usuario, $event)">
+
+            </mat-slide-toggle>
+
+            <span class="estado"
+                  [class.activo]="usuario.estado === 'ACTIVO'"
+                  [class.inactivo]="usuario.estado === 'INACTIVO'">
+
+                {{ usuario.estado }}
+
+            </span>
+
+        </div>
+
+    </td>
+
+</ng-container>
+
+                <!-- Fecha -->
+                <ng-container matColumnDef="fechaRegistro">
+
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                        Fecha de registro
+                    </th>
+
+                    <td mat-cell *matCellDef="let usuario">
+                        {{ usuario.fechaRegistro | date:'dd/MM/yyyy' }}
+                    </td>
+
+                </ng-container>
+                <ng-container matColumnDef="acciones">
+
+    <th mat-header-cell *matHeaderCellDef>
+        Acciones
+    </th>
+
+    <td mat-cell *matCellDef="let usuario">
+
+        <button mat-icon-button
+                class="btn-editar"
+                title="Editar usuario"
+                aria-label="Editar usuario"
+                [disabled]="actualizandoEstado || cargando"
+                (click)="editarUsuario(usuario)">
+
+            <mat-icon>edit</mat-icon>
+
+        </button>
+
+    </td>
+
+</ng-container>
+                <tr mat-header-row
+                    *matHeaderRowDef="displayedColumns">
+                </tr>
+
+                <tr mat-row
+                    *matRowDef="let row; columns: displayedColumns">
+                </tr>
+
+                <tr *matNoDataRow>
+
+                    <td class="sin-resultados"
+                        [attr.colspan]="displayedColumns.length">
+
+                        <mat-icon>search_off</mat-icon>
+
+                        <p>
+                            {{ cargando
+                                ? 'Cargando usuarios...'
+                                : 'No se encontraron usuarios' }}
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+        <mat-paginator
+            [pageSize]="10"
+            [pageSizeOptions]="[5, 10, 25, 50]"
+            showFirstLastButtons>
+
+        </mat-paginator>
+
+    </mat-card>
+
+</div>

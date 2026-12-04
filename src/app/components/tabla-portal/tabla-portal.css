@@ -1,0 +1,83 @@
+.tarjeta {
+    background: white;
+    padding: 26px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px #00000015;
+}
+
+.tabla-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 22px;
+}
+
+.tabla-encabezado h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #092F3B;
+    font-size: 18px;
+}
+
+.tabla-encabezado span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.filtro {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+}
+
+th.mat-mdc-header-cell {
+    background: #0D3D4C;
+    color: white;
+    font-weight: 600;
+}
+
+td.mat-mdc-cell {
+    padding: 16px;
+    font-size: 13px;
+}
+
+.estado {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e5e7eb;
+}
+
+.activo, .vigente, .pagada,
+.registrado, .disponible {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.parcial, .pendiente, .alquilado {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.vencida, .inactivo, .anulado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.sin-resultados {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}

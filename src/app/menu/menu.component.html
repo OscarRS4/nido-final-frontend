@@ -1,0 +1,96 @@
+<aside class="sidebar" *ngIf="isLogged">
+
+    <!-- Marca Nido -->
+    <div class="sidebar-brand">
+
+        <div class="brand-logo">
+            <mat-icon>home</mat-icon>
+        </div>
+
+        <div class="brand-info">
+            <span class="brand-name">Nido</span>
+            <span class="brand-subtitle">
+                Gestión inmobiliaria
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Menú principal -->
+    <nav class="sidebar-nav">
+
+        <span class="nav-label">
+            MENÚ PRINCIPAL
+        </span>
+
+        <!-- Inicio -->
+        <a class="nav-inicio" [routerLink]="rutaInicio" routerLinkActive="active">
+
+            <mat-icon>dashboard</mat-icon>
+            <span>Inicio</span>
+
+        </a>
+
+        <!-- Grupos dinámicos -->
+        <mat-accordion [multi]="false">
+
+            <mat-expansion-panel
+                *ngFor="let g of grupos"
+                class="grupo-menu">
+
+                <mat-expansion-panel-header>
+
+                    <mat-panel-title>
+
+                        <mat-icon>{{ g.icono }}</mat-icon>
+
+                        <span>{{ g.titulo }}</span>
+
+                    </mat-panel-title>
+
+                </mat-expansion-panel-header>
+
+                <!-- Opciones del JWT -->
+                <div class="grupo-opciones">
+
+                    <a *ngFor="let item of g.opciones"
+                       [routerLink]="['/', item.ruta]"
+                       routerLinkActive="active"
+                       class="opcion-menu">
+
+                        <mat-icon>chevron_right</mat-icon>
+
+                        <span>
+                            {{ formatoNombre(item.nombre) }}
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </mat-expansion-panel>
+
+        </mat-accordion>
+
+    </nav>
+
+    <!-- Cerrar sesión -->
+    <div class="sidebar-footer">
+
+        <button mat-button
+                type="button"
+                class="btn-logout"
+                (click)="onLogOut()">
+
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar sesión</span>
+
+        </button>
+
+        <span class="sidebar-version">
+            Nido © 2026
+        </span>
+
+    </div>
+
+</aside>
