@@ -31,6 +31,14 @@
 
         </a>
 
+        <!-- HU32 - IA de riesgo de morosidad -->
+        <a *ngIf="esAdministrativo" class="nav-inicio" routerLink="/riesgoMorosidad" routerLinkActive="active">
+
+            <mat-icon>psychology</mat-icon>
+            <span>Riesgo de morosidad (IA)</span>
+
+        </a>
+
         <!-- Grupos dinámicos -->
         <mat-accordion [multi]="false">
 
