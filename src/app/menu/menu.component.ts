@@ -35,6 +35,9 @@ interface GrupoMenu {
 export class MenuComponent implements OnInit {
   rutaInicio = '/index';
 
+  // HU32 - Acceso a la IA de riesgo de morosidad
+  esAdministrativo = false;
+
   isLogged = false;
 
   // Solo se guardan los grupos que tienen al menos una opción
@@ -54,6 +57,8 @@ export class MenuComponent implements OnInit {
     const esPortal = roles.includes('PROPIETARIO') || roles.includes('INQUILINO');
 
     this.rutaInicio = esPortal? '/dashboardPortal' : '/index';
+
+    this.esAdministrativo = ['ADMIN', 'JEFE', 'ASISTENTE'].some(r => roles.includes(r));
 
     const opciones = [...this.tokenService.getOpciones()].filter(x => x.ruta !== 'registraCuota');
 

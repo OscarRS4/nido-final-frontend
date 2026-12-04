@@ -29,6 +29,7 @@ import { MisCuotas } from './components/mis-cuotas/mis-cuotas';
 import { MisPagos } from './components/mis-pagos/mis-pagos';
 import { MisDatos } from './components/mis-datos/mis-datos';
 import { DashboardPortal } from './components/dashboard-portal/dashboard-portal';
+import { RiesgoMorosidad } from './components/riesgo-morosidad/riesgo-morosidad';
 
 
 export const routes: Routes = [
@@ -63,4 +64,5 @@ export const routes: Routes = [
     { path: 'misPagos', component: MisPagos, canActivate: [permisosGuard]},
     { path: 'misDatos', component: MisDatos, canActivate: [permisosGuard]},
     { path: 'dashboardPortal', component: DashboardPortal, canActivate: [permisosGuard]},
+    { path: 'riesgoMorosidad', component: RiesgoMorosidad, canActivate: [permisosGuard]},
 ];

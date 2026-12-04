@@ -78,6 +78,17 @@ export const permisosGuard: CanActivateFn = (route, state) => {
         return router.createUrlTree(['/login']);
     }
 
+    // HU32 - IA DE RIESGO DE MOROSIDAD (ADMIN, JEFE y ASISTENTE, sin depender de la tabla opcion)
+
+    if (ruta === 'riesgoMorosidad') {
+
+        if (esAdministrativo) {
+            return true;
+        }
+
+        return router.createUrlTree([inicio]);
+    }
+
     // VALIDAR PERMISOS DE LOS MÓDULOS
 
     const opciones = tokenService.getOpciones();
